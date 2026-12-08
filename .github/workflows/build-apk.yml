@@ -21,21 +21,16 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          mkdir -p "$SDK_ROOT"
+          SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools/latest"
           echo "sdk.dir=$SDK_ROOT" > local.properties
 
-          SDKMANAGER_BIN="$(find "$SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+          unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools_tmp
+          mv /tmp/cmdtools_tmp/cmdline-tools/* "$SDK_ROOT/cmdline-tools/latest/"
 
-          if [ -z "$SDKMANAGER_BIN" ]; then
-            curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
-            mkdir -p "$SDK_ROOT/cmdline-tools/latest"
-            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools_tmp
-            mv /tmp/cmdtools_tmp/cmdline-tools/* "$SDK_ROOT/cmdline-tools/latest/"
-            SDKMANAGER_BIN="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          fi
-
-          chmod +x "$SDKMANAGER_BIN"
+          SDKMANAGER_BIN="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          chmod +x "$SDKMANAGER_BIN" "$SDK_ROOT/cmdline-tools/latest/bin/"*
           yes | "$SDKMANAGER_BIN" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
           "$SDKMANAGER_BIN" --sdk_root="$SDK_ROOT" "platforms;android-34" "build-tools;34.0.0"
 
