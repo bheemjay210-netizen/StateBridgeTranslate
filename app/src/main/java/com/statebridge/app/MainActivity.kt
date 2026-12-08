@@ -12,11 +12,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Mic
@@ -99,16 +97,14 @@ fun BhashaSetuApp(
             LangOption("English", "en-IN", TranslateLanguage.ENGLISH, Locale.ENGLISH),
             LangOption("Telugu", "te-IN", TranslateLanguage.TELUGU, Locale("te", "IN")),
             LangOption("Kannada", "kn-IN", TranslateLanguage.KANNADA, Locale("kn", "IN")),
-            LangOption("Malayalam", "ml-IN", TranslateLanguage.MALAYALAM, Locale("ml", "IN")),
             LangOption("Marathi", "mr-IN", TranslateLanguage.MARATHI, Locale("mr", "IN")),
             LangOption("Bengali", "bn-IN", TranslateLanguage.BENGALI, Locale("bn", "IN")),
-            LangOption("Gujarati", "gu-IN", TranslateLanguage.GUJARATI, Locale("gu", "IN")),
-            LangOption("Punjabi", "pa-IN", TranslateLanguage.PUNJABI, Locale("pa", "IN"))
+            LangOption("Gujarati", "gu-IN", TranslateLanguage.GUJARATI, Locale("gu", "IN"))
         )
     }
 
-    var sourceLang by remember { mutableStateOf(languages[0]) } // Tamil default
-    var targetLang by remember { mutableStateOf(languages[1]) } // Hindi default
+    var sourceLang by remember { mutableStateOf(languages[0]) }
+    var targetLang by remember { mutableStateOf(languages[1]) }
 
     var isListening by remember { mutableStateOf(false) }
     var autoSpeak by remember { mutableStateOf(false) }
@@ -204,7 +200,6 @@ fun BhashaSetuApp(
 
             override fun onError(error: Int) {
                 if (isListening) {
-                    // Restart loop for continuous surrounding listening
                     speechRecognizer.startListening(intent)
                 } else {
                     statusText = "Ruka hua hai"
@@ -276,7 +271,6 @@ fun BhashaSetuApp(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Language Selector Row
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
@@ -288,7 +282,6 @@ fun BhashaSetuApp(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    // Source Dropdown
                     Box(modifier = Modifier.weight(1f)) {
                         OutlinedButton(
                             onClick = { sourceExpanded = true },
@@ -322,7 +315,6 @@ fun BhashaSetuApp(
                         Icon(Icons.Rounded.SwapHoriz, contentDescription = "Swap languages")
                     }
 
-                    // Target Dropdown
                     Box(modifier = Modifier.weight(1f)) {
                         OutlinedButton(
                             onClick = { targetExpanded = true },
@@ -348,7 +340,6 @@ fun BhashaSetuApp(
                 }
             }
 
-            // Live Subtitle Hero Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
@@ -382,7 +373,6 @@ fun BhashaSetuApp(
                 }
             }
 
-            // Controls: Mic + Volume Readout
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -418,7 +408,6 @@ fun BhashaSetuApp(
                     Text(if (isListening) "Sunna Roko" else "Sunna Shuru Karo")
                 }
 
-                // Volume / Speak Button
                 FilledTonalIconButton(
                     onClick = {
                         autoSpeak = !autoSpeak
@@ -443,7 +432,6 @@ fun BhashaSetuApp(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            // Recent Lines Feed
             Text(
                 text = "Haal ki Baatcheet",
                 fontWeight = FontWeight.Bold,
